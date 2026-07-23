@@ -2,17 +2,6 @@
 
 **Drivers, Predictability, and Fisheries Impact of Marine Heatwaves in the Bay of Bengal (2006–2025)**
 
-| | |
-|---|---|
-| **Author** | Samyak Kumar |
-| **Institution** | Maritime Research Center (MRC) |
-| **Study period** | 2006–2025 (20 years, daily) |
-| **Study region** | Bay of Bengal — North / Central / South |
-| **Status** | Climate-driver analysis complete · ML forecasting v1 complete · Multivariate analysis and fisheries impact pending |
-| **Updated** | 2026-07-23 |
-
-This README is the master project document: how to use the repo, headline findings, full methodology reference, complete numerical results, and the ML module guide. Each major folder also has its own `README.md`.
-
 ---
 
 ## Table of contents
@@ -28,10 +17,12 @@ This README is the master project document: how to use the repo, headline findin
 
 ## How to use this repository
 
+Canonical remote: [FUDA-MRC/2026-IITM-Marine-heatwave-drivers-predictability-bay-of-bengal](https://github.com/FUDA-MRC/2026-IITM-Marine-heatwave-drivers-predictability-bay-of-bengal) (`main` branch).
+
 ### Repository layout
 
 ```text
-MRC/
+2026-IITM-Marine-heatwave-drivers-predictability-bay-of-bengal/
 ├── README.md                 ← this file
 ├── requirements.txt          ← Python dependencies
 ├── .gitignore                ← excludes NetCDF, figures, models, .venv
@@ -57,8 +48,8 @@ MRC/
 ### 1. Clone and set up the environment
 
 ```bash
-git clone https://github.com/Samyak-17-pixel/MRC.git
-cd MRC
+git clone https://github.com/FUDA-MRC/2026-IITM-Marine-heatwave-drivers-predictability-bay-of-bengal.git
+cd 2026-IITM-Marine-heatwave-drivers-predictability-bay-of-bengal
 
 python3.10 -m venv .venv
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
@@ -84,7 +75,7 @@ CSV products under `outputs/` and `src/ml/` **are** in the repo, so you can insp
 ### 3. Run scripts (always from the repository root)
 
 ```bash
-cd /path/to/MRC
+cd /path/to/2026-IITM-Marine-heatwave-drivers-predictability-bay-of-bengal
 source .venv/bin/activate
 
 # Climate example
@@ -499,7 +490,7 @@ top_event_sst_maps/
 ### 7. Directory Structure
 
 ```text
-MRC/
+2026-IITM-Marine-heatwave-drivers-predictability-bay-of-bengal/
 ├── README.md
 ├── requirements.txt
 ├── .gitignore
@@ -549,7 +540,7 @@ MRC/
 #### Prerequisites (MHW catalogue — run once)
 
 ```bash
-cd /path/to/MRC
+cd /path/to/2026-IITM-Marine-heatwave-drivers-predictability-bay-of-bengal
 .venv/bin/python src/climate/scripts/merge_sst.py
 .venv/bin/python src/climate/scripts/extract_regional_sst.py
 .venv/bin/python src/climate/scripts/build_hobday_climatology.py
@@ -560,7 +551,7 @@ cd /path/to/MRC
 #### ENSO Pipeline (completed)
 
 ```bash
-cd /path/to/MRC
+cd /path/to/2026-IITM-Marine-heatwave-drivers-predictability-bay-of-bengal
 .venv/bin/python src/climate/scripts/enso_lag_analysis.py
 .venv/bin/python src/climate/scripts/enso_frequency_analysis.py
 .venv/bin/python src/climate/scripts/enso_statistics.py
@@ -573,7 +564,7 @@ cd /path/to/MRC
 #### IOD Pipeline (completed)
 
 ```bash
-cd /path/to/MRC
+cd /path/to/2026-IITM-Marine-heatwave-drivers-predictability-bay-of-bengal
 .venv/bin/python src/climate/scripts/iod_analysis.py          # runs all 6 stages
 ## OR individually:
 .venv/bin/python src/climate/scripts/iod_lag_analysis.py
@@ -587,7 +578,7 @@ cd /path/to/MRC
 #### MEI Pipeline (completed)
 
 ```bash
-cd /path/to/MRC
+cd /path/to/2026-IITM-Marine-heatwave-drivers-predictability-bay-of-bengal
 .venv/bin/python src/climate/scripts/mei_pipeline.py          # runs all 6 stages
 ## OR individually:
 .venv/bin/python src/climate/scripts/mei_lag_analysis.py
@@ -601,14 +592,14 @@ cd /path/to/MRC
 #### Climate Comparison (completed)
 
 ```bash
-cd /path/to/MRC
+cd /path/to/2026-IITM-Marine-heatwave-drivers-predictability-bay-of-bengal
 .venv/bin/python src/climate/scripts/climate_driver_comparison.py
 ```
 
 #### Wind & Heat Flux (completed)
 
 ```bash
-cd /path/to/MRC
+cd /path/to/2026-IITM-Marine-heatwave-drivers-predictability-bay-of-bengal
 .venv/bin/python src/climate/scripts/extract_regional_wind.py
 .venv/bin/python src/climate/scripts/wind_mhw_analysis.py
 .venv/bin/python src/climate/scripts/wind_climatology_analysis.py
@@ -652,7 +643,7 @@ MHW onset prediction lives in `src/ml/` (separate from the climate pipeline).
 - `src/ml/outputs/shap/` feature importance plots
 
 ```bash
-cd /path/to/MRC
+cd /path/to/2026-IITM-Marine-heatwave-drivers-predictability-bay-of-bengal
 .venv/bin/python src/ml/run_pipeline.py
 .venv/bin/python src/ml/experiments/06_predict_current.py
 ```
