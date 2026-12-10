@@ -149,6 +149,16 @@ See [`src/ml/README.md`](src/ml/README.md) and Part C below.
 
 Regenerate figures and models with the scripts above; see `.gitignore`.
 
+**Pre-trained models:** the trained pipelines (`src/ml/models/`), training logs (`src/ml/logs/`) and ML figures/SHAP plots (`src/ml/outputs/`) are attached to release [`models-v1`](https://github.com/Samyak-17-pixel/MRC/releases/tag/models-v1), so evaluation and forecasting can run without retraining:
+
+```bash
+gh release download models-v1 -R Samyak-17-pixel/MRC
+sha256sum -c SHA256SUMS.txt
+tar -xzf ml_models_logs_outputs.tar.gz      # from the repository root
+```
+
+Scripts locate files relative to the repository root (`REPO_ROOT`), so the clone can live anywhere.
+
 ### 6. Conventions (do not change casually)
 
 - **MHW definition:** Hobday et al. (2016) — SST > seasonally varying 90th percentile for ≥ 5 consecutive days.
