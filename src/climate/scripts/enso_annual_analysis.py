@@ -12,15 +12,18 @@ import matplotlib.pyplot as plt
 import xarray as xr
 from scipy.stats import pearsonr
 
-ONI_FILE="/home/samyak/mrc_ws/data/raw/oni.nc"
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+ONI_FILE=str(REPO_ROOT) + "/data/raw/oni.nc"
 
 CATALOGUES={
-"North":"/home/samyak/mrc_ws/outputs/enso/lag/north_enso_lag.csv",
-"Central":"/home/samyak/mrc_ws/outputs/enso/lag/central_enso_lag.csv",
-"South":"/home/samyak/mrc_ws/outputs/enso/lag/south_enso_lag.csv",
+"North":str(REPO_ROOT) + "/outputs/enso/lag/north_enso_lag.csv",
+"Central":str(REPO_ROOT) + "/outputs/enso/lag/central_enso_lag.csv",
+"South":str(REPO_ROOT) + "/outputs/enso/lag/south_enso_lag.csv",
 }
 
-OUT="/home/samyak/mrc_ws/outputs/enso/annual"
+OUT=str(REPO_ROOT) + "/outputs/enso/annual"
 CSV=os.path.join(OUT,"csv")
 FIG=os.path.join(OUT,"figures")
 os.makedirs(CSV,exist_ok=True)

@@ -17,13 +17,16 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from scipy.stats import chisquare
 
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
 CATALOGUES = {
-    "North": "/home/samyak/mrc_ws/outputs/mei/lag/north_mei_lag.csv",
-    "Central": "/home/samyak/mrc_ws/outputs/mei/lag/central_mei_lag.csv",
-    "South": "/home/samyak/mrc_ws/outputs/mei/lag/south_mei_lag.csv",
+    "North": str(REPO_ROOT) + "/outputs/mei/lag/north_mei_lag.csv",
+    "Central": str(REPO_ROOT) + "/outputs/mei/lag/central_mei_lag.csv",
+    "South": str(REPO_ROOT) + "/outputs/mei/lag/south_mei_lag.csv",
 }
 
-OUTDIR = "/home/samyak/mrc_ws/outputs/mei/frequency"
+OUTDIR = str(REPO_ROOT) + "/outputs/mei/frequency"
 os.makedirs(OUTDIR, exist_ok=True)
 
 PHASES = ["El Nino", "Neutral", "La Nina"]

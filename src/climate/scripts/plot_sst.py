@@ -1,16 +1,19 @@
 import pandas as pd
 import matplotlib.pyplot as plt
 
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
 north = pd.read_csv(
-    "/home/samyak/mrc_ws/outputs/timeseries/north_bob_sst.csv"
+    str(REPO_ROOT) + "/outputs/timeseries/north_bob_sst.csv"
 )
 
 central = pd.read_csv(
-    "/home/samyak/mrc_ws/outputs/timeseries/central_bob_sst.csv"
+    str(REPO_ROOT) + "/outputs/timeseries/central_bob_sst.csv"
 )
 
 south = pd.read_csv(
-    "/home/samyak/mrc_ws/outputs/timeseries/south_bob_sst.csv"
+    str(REPO_ROOT) + "/outputs/timeseries/south_bob_sst.csv"
 )
 
 north["Date"] = pd.to_datetime(north["Date"])
@@ -42,7 +45,7 @@ plt.legend()
 plt.grid()
 
 plt.savefig(
-    "/home/samyak/mrc_ws/outputs/mhw/figures/regional_sst_2016_2025.png",
+    str(REPO_ROOT) + "/outputs/mhw/figures/regional_sst_2016_2025.png",
     dpi=300
 )
 

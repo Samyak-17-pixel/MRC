@@ -268,7 +268,7 @@ Saved to `outputs/forecasts/latest_forecast.csv`.
 ### Prerequisites
 
 ```bash
-cd /home/samyak/mrc_ws
+cd mrc_ws   # repository root
 # Main project data must exist (SST, wind, climatology, MHW catalogue)
 # Optional: pip install xgboost shap pyyaml
 ```
@@ -276,7 +276,7 @@ cd /home/samyak/mrc_ws
 ### Full pipeline
 
 ```bash
-cd /home/samyak/mrc_ws
+cd mrc_ws   # repository root
 .venv/bin/python src/ml/src/climate/scripts/run_pipeline.py
 ```
 

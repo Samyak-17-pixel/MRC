@@ -17,13 +17,16 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import chi2_contingency
 
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
 CATALOGUES = {
-    "North": "/home/samyak/mrc_ws/outputs/mei/lag/north_mei_lag.csv",
-    "Central": "/home/samyak/mrc_ws/outputs/mei/lag/central_mei_lag.csv",
-    "South": "/home/samyak/mrc_ws/outputs/mei/lag/south_mei_lag.csv",
+    "North": str(REPO_ROOT) + "/outputs/mei/lag/north_mei_lag.csv",
+    "Central": str(REPO_ROOT) + "/outputs/mei/lag/central_mei_lag.csv",
+    "South": str(REPO_ROOT) + "/outputs/mei/lag/south_mei_lag.csv",
 }
 
-OUT = "/home/samyak/mrc_ws/outputs/mei/seasonal"
+OUT = str(REPO_ROOT) + "/outputs/mei/seasonal"
 CSV = os.path.join(OUT, "csv")
 FIG = os.path.join(OUT, "figures")
 os.makedirs(CSV, exist_ok=True)

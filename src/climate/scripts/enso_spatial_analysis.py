@@ -22,6 +22,9 @@ from sklearn.decomposition import PCA
 
 from tqdm import tqdm
 
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
 warnings.filterwarnings("ignore")
 
 plt.rcParams["figure.dpi"] = 300
@@ -30,9 +33,9 @@ plt.rcParams["font.size"] = 12
 plt.rcParams["axes.labelsize"] = 13
 plt.rcParams["axes.titlesize"] = 15
 
-DATA_DIR = "/home/samyak/mrc_ws/data/raw"
+DATA_DIR = str(REPO_ROOT) + "/data/raw"
 
-OUTPUT_DIR = "/home/samyak/mrc_ws/outputs/spatial_analysis"
+OUTPUT_DIR = str(REPO_ROOT) + "/outputs/spatial_analysis"
 
 SST_FILES = [
 
@@ -48,7 +51,7 @@ SST_FILES = [
 
 ONI_FILE = os.path.join(DATA_DIR, "oni.nc")
 
-MHW_DIR = "/home/samyak/mrc_ws/outputs/mhw/catalogue"
+MHW_DIR = str(REPO_ROOT) + "/outputs/mhw/catalogue"
 
 REGIONS = {
 

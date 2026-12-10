@@ -19,14 +19,17 @@ import matplotlib.pyplot as plt
 import xarray as xr
 from scipy.stats import pearsonr, linregress
 
-MEI_FILE = "/home/samyak/mrc_ws/data/raw/meiv2.nc"
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+MEI_FILE = str(REPO_ROOT) + "/data/raw/meiv2.nc"
 CATALOGUES = {
-    "North": "/home/samyak/mrc_ws/outputs/mei/lag/north_mei_lag.csv",
-    "Central": "/home/samyak/mrc_ws/outputs/mei/lag/central_mei_lag.csv",
-    "South": "/home/samyak/mrc_ws/outputs/mei/lag/south_mei_lag.csv",
+    "North": str(REPO_ROOT) + "/outputs/mei/lag/north_mei_lag.csv",
+    "Central": str(REPO_ROOT) + "/outputs/mei/lag/central_mei_lag.csv",
+    "South": str(REPO_ROOT) + "/outputs/mei/lag/south_mei_lag.csv",
 }
 
-OUT = "/home/samyak/mrc_ws/outputs/mei/annual"
+OUT = str(REPO_ROOT) + "/outputs/mei/annual"
 CSV = os.path.join(OUT, "csv")
 FIG = os.path.join(OUT, "figures")
 os.makedirs(CSV, exist_ok=True)

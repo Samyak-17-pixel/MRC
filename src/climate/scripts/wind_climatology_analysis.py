@@ -1,6 +1,9 @@
 import pandas as pd
 import numpy as np
 
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
 regions = ["north", "central", "south"]
 
 for region in regions:
@@ -8,7 +11,7 @@ for region in regions:
     print(f"\nProcessing {region}")
 
     wind = pd.read_csv(
-        f"/home/samyak/mrc_ws/outputs/timeseries/{region}_wind.csv"
+        f"{REPO_ROOT}/outputs/timeseries/{region}_wind.csv"
     )
 
     wind["Date"] = pd.to_datetime(
@@ -43,7 +46,7 @@ for region in regions:
     )
 
     mhw = pd.read_csv(
-        f"/home/samyak/mrc_ws/outputs/mhw/catalogue/{region}_mhw_catalogue.csv"
+        f"{REPO_ROOT}/outputs/mhw/catalogue/{region}_mhw_catalogue.csv"
     )
 
     mhw["Start_Date"] = pd.to_datetime(
@@ -114,7 +117,7 @@ for region in regions:
 
     results.to_csv(
 
-        f"/home/samyak/mrc_ws/outputs/"
+        f"{REPO_ROOT}/outputs/"
         f"drivers/wind/"
         f"{region}_wind_climatology_analysis.csv",
 

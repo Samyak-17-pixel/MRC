@@ -20,13 +20,15 @@ import xarray as xr
 from scipy.stats import pearsonr, linregress
 from pathlib import Path
 
-MEI_FILE = "/home/samyak/mrc_ws/data/raw/meiv2.nc"
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+MEI_FILE = str(REPO_ROOT) + "/data/raw/meiv2.nc"
 CATALOGUES = {
-    "North": "/home/samyak/mrc_ws/outputs/mhw/catalogue/north_mhw_catalogue.csv",
-    "Central": "/home/samyak/mrc_ws/outputs/mhw/catalogue/central_mhw_catalogue.csv",
-    "South": "/home/samyak/mrc_ws/outputs/mhw/catalogue/south_mhw_catalogue.csv",
+    "North": str(REPO_ROOT) + "/outputs/mhw/catalogue/north_mhw_catalogue.csv",
+    "Central": str(REPO_ROOT) + "/outputs/mhw/catalogue/central_mhw_catalogue.csv",
+    "South": str(REPO_ROOT) + "/outputs/mhw/catalogue/south_mhw_catalogue.csv",
 }
-OUTDIR = Path("/home/samyak/mrc_ws/outputs/mei/lag")
+OUTDIR = Path(str(REPO_ROOT) + "/outputs/mei/lag")
 OUTDIR.mkdir(parents=True, exist_ok=True)
 
 LAGS = [0, 1, 2, 3, 6]

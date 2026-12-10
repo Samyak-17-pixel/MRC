@@ -6,13 +6,15 @@ import xarray as xr
 from scipy.stats import pearsonr
 from pathlib import Path
 
-ONI_FILE="/home/samyak/mrc_ws/data/raw/oni.nc"
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+ONI_FILE=str(REPO_ROOT) + "/data/raw/oni.nc"
 CATALOGUES={
-"North":"/home/samyak/mrc_ws/outputs/mhw/catalogue/north_mhw_catalogue.csv",
-"Central":"/home/samyak/mrc_ws/outputs/mhw/catalogue/central_mhw_catalogue.csv",
-"South":"/home/samyak/mrc_ws/outputs/mhw/catalogue/south_mhw_catalogue.csv",
+"North":str(REPO_ROOT) + "/outputs/mhw/catalogue/north_mhw_catalogue.csv",
+"Central":str(REPO_ROOT) + "/outputs/mhw/catalogue/central_mhw_catalogue.csv",
+"South":str(REPO_ROOT) + "/outputs/mhw/catalogue/south_mhw_catalogue.csv",
 }
-OUTDIR="/home/samyak/mrc_ws/outputs/enso/lag"
+OUTDIR=str(REPO_ROOT) + "/outputs/enso/lag"
 Path(OUTDIR).mkdir(parents=True,exist_ok=True)
 
 oni=xr.open_dataset(ONI_FILE).to_dataframe().reset_index()[["time","value"]]

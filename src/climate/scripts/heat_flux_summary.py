@@ -1,6 +1,9 @@
 import pandas as pd
 
-BASE = "/home/samyak/mrc_ws/outputs/drivers/heat_flux_analysis"
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+BASE = str(REPO_ROOT) + "/outputs/drivers/heat_flux_analysis"
 
 for region in ["north", "central", "south"]:
 

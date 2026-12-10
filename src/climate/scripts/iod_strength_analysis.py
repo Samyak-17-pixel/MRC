@@ -26,13 +26,16 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import kruskal, mannwhitneyu
 
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
 CATALOGUES = {
-    "North": "/home/samyak/mrc_ws/outputs/iod/lag/north_iod_lag.csv",
-    "Central": "/home/samyak/mrc_ws/outputs/iod/lag/central_iod_lag.csv",
-    "South": "/home/samyak/mrc_ws/outputs/iod/lag/south_iod_lag.csv",
+    "North": str(REPO_ROOT) + "/outputs/iod/lag/north_iod_lag.csv",
+    "Central": str(REPO_ROOT) + "/outputs/iod/lag/central_iod_lag.csv",
+    "South": str(REPO_ROOT) + "/outputs/iod/lag/south_iod_lag.csv",
 }
 
-OUT = "/home/samyak/mrc_ws/outputs/iod/strength"
+OUT = str(REPO_ROOT) + "/outputs/iod/strength"
 CSV = os.path.join(OUT, "csv")
 FIG = os.path.join(OUT, "figures")
 os.makedirs(CSV, exist_ok=True)

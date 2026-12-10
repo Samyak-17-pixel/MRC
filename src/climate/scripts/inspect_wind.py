@@ -1,6 +1,9 @@
 import xarray as xr
 
-file = "/home/samyak/mrc_ws/data/raw/Wind_speed_data_2006_2025/data_stream-oper_stepType-instant.nc"
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+file = str(REPO_ROOT) + "/data/raw/Wind_speed_data_2006_2025/data_stream-oper_stepType-instant.nc"
 
 ds = xr.open_dataset(file)
 

@@ -21,7 +21,10 @@ import matplotlib.pyplot as plt
 import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 
-DATASET_DIR = "/home/samyak/mrc_ws/data/raw"
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+DATASET_DIR = str(REPO_ROOT) + "/data/raw"
 
 DATASETS = [
 
@@ -38,7 +41,7 @@ DATASETS = [
      "copernicus_daily_sst_1Jan2021_31Dec2025.nc"),
 ]
 
-OUTPUT_DIR = "/home/samyak/mrc_ws/outputs/maps/sst"
+OUTPUT_DIR = str(REPO_ROOT) + "/outputs/maps/sst"
 
 os.makedirs(OUTPUT_DIR, exist_ok=True)
 

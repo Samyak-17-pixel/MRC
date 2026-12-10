@@ -1,11 +1,14 @@
 import pandas as pd
 
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
 regions = ["north", "central", "south"]
 
 for region in regions:
 
     df = pd.read_csv(
-        f"/home/samyak/mrc_ws/outputs/mhw/catalogue/{region}_mhw_catalogue.csv"
+        f"{REPO_ROOT}/outputs/mhw/catalogue/{region}_mhw_catalogue.csv"
     )
 
     print("\n====================")

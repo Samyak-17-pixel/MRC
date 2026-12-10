@@ -2,7 +2,10 @@ import xarray as xr
 import numpy as np
 import pandas as pd
 
-file = "/home/samyak/mrc_ws/data/raw/Wind_speed_data_2006_2025/data_stream-oper_stepType-instant.nc"
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+file = str(REPO_ROOT) + "/data/raw/Wind_speed_data_2006_2025/data_stream-oper_stepType-instant.nc"
 
 print("Opening wind dataset...")
 
@@ -50,7 +53,7 @@ pd.DataFrame({
 
 }).to_csv(
 
-    "/home/samyak/mrc_ws/outputs/timeseries/north_wind.csv",
+    str(REPO_ROOT) + "/outputs/timeseries/north_wind.csv",
 
     index=False
 )
@@ -65,7 +68,7 @@ pd.DataFrame({
 
 }).to_csv(
 
-    "/home/samyak/mrc_ws/outputs/timeseries/central_wind.csv",
+    str(REPO_ROOT) + "/outputs/timeseries/central_wind.csv",
 
     index=False
 )
@@ -80,7 +83,7 @@ pd.DataFrame({
 
 }).to_csv(
 
-    "/home/samyak/mrc_ws/outputs/timeseries/south_wind.csv",
+    str(REPO_ROOT) + "/outputs/timeseries/south_wind.csv",
 
     index=False
 )

@@ -4,7 +4,9 @@ import numpy as np
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-BASE = "/home/samyak/mrc_ws"
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+BASE = str(REPO_ROOT)
 
 years = range(2006, 2026)
 

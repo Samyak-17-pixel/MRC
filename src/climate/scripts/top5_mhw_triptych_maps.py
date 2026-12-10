@@ -29,7 +29,9 @@ import matplotlib.gridspec as gridspec
 import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 
-BASE = Path("/home/samyak/mrc_ws")
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+BASE = Path(str(REPO_ROOT))
 RESULTS = BASE / "outputs"
 
 MASTER = RESULTS / "master_event_catalogue/csv/all_regions_master_event_catalogue.csv"

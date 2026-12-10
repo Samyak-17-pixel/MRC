@@ -5,8 +5,10 @@ from pathlib import Path
 import glob
 import re
 
-DATA_DIR = "/home/samyak/mrc_ws/data/raw"
-RESULTS_DIR = "/home/samyak/mrc_ws/outputs"
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+DATA_DIR = str(REPO_ROOT) + "/data/raw"
+RESULTS_DIR = str(REPO_ROOT) + "/outputs"
 
 Path(RESULTS_DIR).mkdir(exist_ok=True)
 

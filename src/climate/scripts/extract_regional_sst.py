@@ -1,7 +1,10 @@
 import xarray as xr
 import pandas as pd
 
-file = "/home/samyak/mrc_ws/outputs/timeseries/combined_sst_2006_2025.nc"
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+file = str(REPO_ROOT) + "/outputs/timeseries/combined_sst_2006_2025.nc"
 
 ds = xr.open_dataset(file)
 
@@ -30,7 +33,7 @@ pd.DataFrame({
     "Date": north_ts.time.values,
     "SST": north_ts.values
 }).to_csv(
-    "/home/samyak/mrc_ws/outputs/timeseries/north_bob_sst.csv",
+    str(REPO_ROOT) + "/outputs/timeseries/north_bob_sst.csv",
     index=False
 )
 
@@ -38,7 +41,7 @@ pd.DataFrame({
     "Date": central_ts.time.values,
     "SST": central_ts.values
 }).to_csv(
-    "/home/samyak/mrc_ws/outputs/timeseries/central_bob_sst.csv",
+    str(REPO_ROOT) + "/outputs/timeseries/central_bob_sst.csv",
     index=False
 )
 
@@ -46,7 +49,7 @@ pd.DataFrame({
     "Date": south_ts.time.values,
     "SST": south_ts.values
 }).to_csv(
-    "/home/samyak/mrc_ws/outputs/timeseries/south_bob_sst.csv",
+    str(REPO_ROOT) + "/outputs/timeseries/south_bob_sst.csv",
     index=False
 )
 

@@ -1,14 +1,17 @@
 import xarray as xr
 
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
 files = [
 
-"/home/samyak/mrc_ws/data/raw/copernicus_daily_sst_1Jan2006_31Dec2010.nc",
+str(REPO_ROOT) + "/data/raw/copernicus_daily_sst_1Jan2006_31Dec2010.nc",
 
-"/home/samyak/mrc_ws/data/raw/copernicus_daily_sst_1Jan2011_31Dec2015.nc",
+str(REPO_ROOT) + "/data/raw/copernicus_daily_sst_1Jan2011_31Dec2015.nc",
 
-"/home/samyak/mrc_ws/data/raw/copernicus_daily_sst_1Jan2016_31Dec2020.nc",
+str(REPO_ROOT) + "/data/raw/copernicus_daily_sst_1Jan2016_31Dec2020.nc",
 
-"/home/samyak/mrc_ws/data/raw/copernicus_daily_sst_1Jan2021_31Dec2025.nc"
+str(REPO_ROOT) + "/data/raw/copernicus_daily_sst_1Jan2021_31Dec2025.nc"
 
 ]
 
@@ -36,12 +39,12 @@ combined = xr.concat(
 combined = combined.sortby("time")
 
 combined.to_netcdf(
-    "/home/samyak/mrc_ws/outputs/timeseries/combined_sst_2006_2025.nc"
+    str(REPO_ROOT) + "/outputs/timeseries/combined_sst_2006_2025.nc"
 )
 
 print("\nSaved:")
 print(
-"/home/samyak/mrc_ws/outputs/timeseries/combined_sst_2006_2025.nc"
+str(REPO_ROOT) + "/outputs/timeseries/combined_sst_2006_2025.nc"
 )
 
 print("\nTime Range:")

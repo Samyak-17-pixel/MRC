@@ -43,7 +43,9 @@ outputs/
 
 from pathlib import Path
 
-BASE = Path("/home/samyak/mrc_ws")
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+BASE = Path(str(REPO_ROOT))
 OUT = BASE / "outputs" / "enso_final"
 
 for d in [

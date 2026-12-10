@@ -2,7 +2,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 from pathlib import Path
 
-RESULTS = "/home/samyak/mrc_ws/outputs"
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+RESULTS = str(REPO_ROOT) + "/outputs"
 
 north = pd.read_csv(f"{RESULTS}/timeseries/north_bob_sst.csv")
 central = pd.read_csv(f"{RESULTS}/timeseries/central_bob_sst.csv")

@@ -1,11 +1,14 @@
 import pandas as pd
 
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
 regions = ["north", "central", "south"]
 
 for region in regions:
 
     df = pd.read_csv(
-        f"/home/samyak/mrc_ws/outputs/drivers/wind/{region}_wind_mhw_analysis.csv"
+        f"{REPO_ROOT}/outputs/drivers/wind/{region}_wind_mhw_analysis.csv"
     )
 
     total = len(df)

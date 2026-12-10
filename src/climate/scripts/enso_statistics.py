@@ -7,10 +7,10 @@ Computes descriptive statistics and statistical tests for
 Marine Heatwave duration and intensity across ENSO phases.
 
 Input:
-  /home/samyak/mrc_ws/outputs/enso/lag/*_enso_lag.csv
+  <repo root>/outputs/enso/lag/*_enso_lag.csv
 
 Output:
-  /home/samyak/mrc_ws/outputs/enso/statistics/
+  <repo root>/outputs/enso/statistics/
 """
 
 import os
@@ -19,13 +19,16 @@ import numpy as np
 import matplotlib.pyplot as plt
 from scipy.stats import kruskal, mannwhitneyu
 
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
 CATALOGUES = {
-    "North": "/home/samyak/mrc_ws/outputs/enso/lag/north_enso_lag.csv",
-    "Central": "/home/samyak/mrc_ws/outputs/enso/lag/central_enso_lag.csv",
-    "South": "/home/samyak/mrc_ws/outputs/enso/lag/south_enso_lag.csv",
+    "North": str(REPO_ROOT) + "/outputs/enso/lag/north_enso_lag.csv",
+    "Central": str(REPO_ROOT) + "/outputs/enso/lag/central_enso_lag.csv",
+    "South": str(REPO_ROOT) + "/outputs/enso/lag/south_enso_lag.csv",
 }
 
-OUTDIR="/home/samyak/mrc_ws/outputs/enso/statistics"
+OUTDIR=str(REPO_ROOT) + "/outputs/enso/statistics"
 CSVDIR=os.path.join(OUTDIR,"csv")
 FIGDIR=os.path.join(OUTDIR,"figures")
 os.makedirs(CSVDIR,exist_ok=True)

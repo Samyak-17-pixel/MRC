@@ -3,7 +3,10 @@ import matplotlib.pyplot as plt
 import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 
-FILE = "/home/samyak/mrc_ws/data/raw/copernicus_daily_sst_1Jan2021_31Dec2025.nc"
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+FILE = str(REPO_ROOT) + "/data/raw/copernicus_daily_sst_1Jan2021_31Dec2025.nc"
 
 print("Loading dataset...")
 
@@ -82,7 +85,7 @@ plt.title(
     weight="bold"
 )
 
-outfile = f"/home/samyak/mrc_ws/outputs/maps/base/bob_sst_{plot_date}.png"
+outfile = f"{REPO_ROOT}/outputs/maps/base/bob_sst_{plot_date}.png"
 
 plt.savefig(
     outfile,

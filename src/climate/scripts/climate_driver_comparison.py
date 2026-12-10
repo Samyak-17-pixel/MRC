@@ -27,7 +27,9 @@ import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 from pathlib import Path
 
-BASE = Path("/home/samyak/mrc_ws")
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+BASE = Path(str(REPO_ROOT))
 RESULTS = BASE / "outputs"
 OUT = RESULTS / "climate_comparison"
 CSV_DIR = OUT / "csv"

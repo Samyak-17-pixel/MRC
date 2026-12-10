@@ -4,7 +4,10 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-BASE = "/home/samyak/mrc_ws"
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+BASE = str(REPO_ROOT)
 
 HEAT_DIR = f"{BASE}/data/raw/heat_flux_data_2006_2025"
 MHW_DIR = f"{BASE}/outputs/mhw/catalogue"

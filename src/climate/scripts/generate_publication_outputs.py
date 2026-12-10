@@ -23,7 +23,9 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.gridspec as gridspec
 
-BASE = Path("/home/samyak/mrc_ws")
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
+BASE = Path(str(REPO_ROOT))
 RESULTS = BASE / "outputs"
 OUT = RESULTS / "publication"
 

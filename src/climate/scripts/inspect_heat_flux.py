@@ -1,12 +1,15 @@
 import xarray as xr
 import numpy as np
 
+from pathlib import Path
+REPO_ROOT = Path(__file__).resolve().parents[3]
+
 files = {
     "LATENT_HEAT_FLUX":
-    "/home/samyak/mrc_ws/data/raw/heat_flux_data_2006_2025/heat_flux_2006/surface_latent_heat_flux_stream-oper_daily-mean.nc",
+    str(REPO_ROOT) + "/data/raw/heat_flux_data_2006_2025/heat_flux_2006/surface_latent_heat_flux_stream-oper_daily-mean.nc",
 
     "SENSIBLE_HEAT_FLUX":
-    "/home/samyak/mrc_ws/data/raw/heat_flux_data_2006_2025/heat_flux_2006/surface_sensible_heat_flux_0_daily-mean.nc"
+    str(REPO_ROOT) + "/data/raw/heat_flux_data_2006_2025/heat_flux_2006/surface_sensible_heat_flux_0_daily-mean.nc"
 }
 
 for name, file in files.items():
